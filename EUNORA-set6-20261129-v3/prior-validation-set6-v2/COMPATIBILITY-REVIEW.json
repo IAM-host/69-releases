@@ -1,0 +1,156 @@
+{
+  "review": "Independent Set6 v2 manifest-only compatibility review",
+  "old_bundle": "/workspace/artifacts/EUNORA-set6-20261129",
+  "new_bundle": "/workspace/artifacts/EUNORA-set6-20261129-v2",
+  "tree_comparison": {
+    "added_paths": [],
+    "removed_paths": [],
+    "changed_paths": [
+      "update-manifest.json"
+    ],
+    "old_file_count": 87,
+    "new_file_count": 87
+  },
+  "variant_additions": [
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/E05.kt",
+      "added_sha256": [
+        "963d4c1ededf25f3589be5e5361b8904d8a7154c5593b67c1d032298f9f220eb"
+      ],
+      "expected_trim_sha256": "963d4c1ededf25f3589be5e5361b8904d8a7154c5593b67c1d032298f9f220eb",
+      "target_sha256": "323519395979e91284a63d6d1dc9b905f4dbfe0fdf96533cff29a95db3e5c345",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/ModuleMain.kt",
+      "added_sha256": [
+        "afe67dd1c9c9441eee6f7b030c711520cc71c8f8735d1f64c194ca39ec040a4d"
+      ],
+      "expected_trim_sha256": "afe67dd1c9c9441eee6f7b030c711520cc71c8f8735d1f64c194ca39ec040a4d",
+      "target_sha256": "98b94029c3b5e3e61979f484061329f4314227c5b565cd5fa6f7a1007915a009",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/E02.kt",
+      "added_sha256": [
+        "d27b8111e10295d56c1eb84f13a24509f3d8fcee453ac3e1c825a2256e3f21cd"
+      ],
+      "expected_trim_sha256": "d27b8111e10295d56c1eb84f13a24509f3d8fcee453ac3e1c825a2256e3f21cd",
+      "target_sha256": "6fd7928e6798dae54706f4560a73bf68761ecd181dba2f1ebd82e94c4d43dd6f",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/E03.kt",
+      "added_sha256": [
+        "e3921e4d38f2fcdcafcb3715d1171a349818f9e14fe82917d52e46d0f61e8c14"
+      ],
+      "expected_trim_sha256": "e3921e4d38f2fcdcafcb3715d1171a349818f9e14fe82917d52e46d0f61e8c14",
+      "target_sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/E04.kt",
+      "added_sha256": [
+        "8368ef21b70ee11508b8b276f3ad2013e60952211fe9bc66f497f997e1750560"
+      ],
+      "expected_trim_sha256": "8368ef21b70ee11508b8b276f3ad2013e60952211fe9bc66f497f997e1750560",
+      "target_sha256": "81638c32e7bd431377d375c844a691907a0a26e317d3fbd70b76caaf10908b50",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a0d0a",
+      "removed_terminal_newline_bytes": 4,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/CallMatcher.kt",
+      "added_sha256": [
+        "6d07553e75681fdf7c8bd8804b870d7cbc519a6113f218e7839a2f98f690ad36"
+      ],
+      "expected_trim_sha256": "6d07553e75681fdf7c8bd8804b870d7cbc519a6113f218e7839a2f98f690ad36",
+      "target_sha256": "629399a2d2adee71ebb0e1c15959882331c335124fdad7dbaa195bf503b1ad91",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/ConditionProvider.kt",
+      "added_sha256": [
+        "3ce6091917117b2e2e59d84dbc90639808e93f549ff9c271d26be3cd0dbeef4b"
+      ],
+      "expected_trim_sha256": "3ce6091917117b2e2e59d84dbc90639808e93f549ff9c271d26be3cd0dbeef4b",
+      "target_sha256": "4e961636d46da4769992b9411adb51046899031fe36172c42f5362d13e0f3a79",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/ConditionClient.kt",
+      "added_sha256": [
+        "6c66e1b509c33bb96cb8d03764e8f3b34125a7ba0aeb617ecb9ca1b968fcf048"
+      ],
+      "expected_trim_sha256": "6c66e1b509c33bb96cb8d03764e8f3b34125a7ba0aeb617ecb9ca1b968fcf048",
+      "target_sha256": "beb112671d1a65018d69c73103f8702de81c4d936ad67714b8bdb3e2ebb5a577",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    },
+    {
+      "path": "app/src/main/java/com/example/wheelprobe/ConditionBridgeReceiver.kt",
+      "added_sha256": [
+        "85c8cffb54c78cbc7502eaf0d88318fc930494bf77b832579e76795269d67d25"
+      ],
+      "expected_trim_sha256": "85c8cffb54c78cbc7502eaf0d88318fc930494bf77b832579e76795269d67d25",
+      "target_sha256": "f352e351d5bc624f13457fbe6dbf0b32477a364d6a1d7de26212d63e200dd839",
+      "target_hash_matches_manifest": true,
+      "trim_only_suffix": true,
+      "removed_suffix_hex": "0d0a",
+      "removed_terminal_newline_bytes": 2,
+      "only_expected_hash_added": true,
+      "old_hashes_retained_in_order": true,
+      "non_allowlist_fields_unchanged": true
+    }
+  ],
+  "expected_addition_count": 9,
+  "actual_addition_count": 9,
+  "complete_manifest_equal_after_restoring_old_allowlists": true,
+  "all_checks_pass": true,
+  "guard_scope": "Exact raw SHA additions only; no normalization or helper changes. Unknown bytes remain outside recognized hashes."
+}

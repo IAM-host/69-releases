@@ -1,0 +1,111 @@
+{
+  "reviewed_at_UTC": "2026-11-28T23:40:20.428841+00:00",
+  "scope": "Read-only review of staged v3 artifact before documentation/checksum refresh. This snapshot compares complete v2/v3 trees and the exact three newly allowed raw E03 variants. No artifact edits.",
+  "v2_root": "/workspace/artifacts/EUNORA-set6-20261129-v2",
+  "v3_root": "/workspace/artifacts/EUNORA-set6-20261129-v3",
+  "whole_tree_comparison": {
+    "v2_file_count": 91,
+    "v3_file_count": 91,
+    "identical_path_sets": true,
+    "changed_files": [
+      "update-manifest.json"
+    ],
+    "only_update_manifest_changed": true,
+    "unchanged_files_count": 90,
+    "helpers_identical": true,
+    "helper_files": [
+      "Apply-EUNORA-All.cmd",
+      "Apply-EUNORA-All.ps1"
+    ],
+    "source_payloads_TXT_and_UI_splice_rules_unchanged": true
+  },
+  "manifest_review": {
+    "v2_manifest_sha256": "5544286e674717eb3a12a02c485d36cd091f3c5619608756065e54cbb2b7d794",
+    "v3_manifest_sha256": "9ce3db1e984a5d8af03c63c285abe4d3f0d5dc9fcf2ac4e706c0bb9edb4f7eda",
+    "only_semantic_change": "Append exactly three reviewed raw E03 hashes to its allowed_old_sha256 list.",
+    "E03_path": "app/src/main/java/com/example/wheelprobe/E03.kt",
+    "old_allowed_hashes": [
+      "0bafe085479e2211552638d5ca8f74af5734e46c47fa331e2cf7880c1a01aa08",
+      "c66abaa4df9b0d9e8166a976eede43a83dcd482a1b556da305ee28fc52f9698b",
+      "d4b54086706563e8cc485e550ed7bebc140bc0380197be4686f7ba9fb5d19c3c",
+      "fadb2178ba08c5d53fa6cce35f2df65a51af4c746d12ab276ae861e9977c64e3",
+      "e3921e4d38f2fcdcafcb3715d1171a349818f9e14fe82917d52e46d0f61e8c14"
+    ],
+    "old_hashes_preserved_in_order": true,
+    "new_allowed_hashes": [
+      "91a9918f221c85bb8984742fbfb9795e7b6a3aca6cec05160da84f4b908aa268",
+      "ffd09c861d6e9da07f69bac34d821c8326cf955028e7fb31d4cb2468dd292424",
+      "78faeee6b9ccc4139cfe490d5ec571aa474c8353e704124711e213dd63f9773e"
+    ],
+    "new_hashes_match_exactly_three_expected_variants": true,
+    "duplicate_hashes": false,
+    "E03_target_sha256_unchanged": true,
+    "E03_target_sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+    "allow_missing_remains_false": true,
+    "all_other_manifest_fields_and_rules_unchanged": true,
+    "no_normalization_or_wildcard_acceptance_added": true
+  },
+  "new_variants": [
+    {
+      "variant": "actual_upload_no_terminal_newline",
+      "sha256": "91a9918f221c85bb8984742fbfb9795e7b6a3aca6cec05160da84f4b908aa268",
+      "bytes": 48118,
+      "exact_construction": "actual_uploaded_bytes + b''",
+      "CRLF_count": 952,
+      "bare_LF_count": 0,
+      "BOM": false,
+      "logical_lines": 953,
+      "code_literals_comments_unchanged_from_reviewed_upload": true
+    },
+    {
+      "variant": "same_upload_plus_CRLF",
+      "sha256": "ffd09c861d6e9da07f69bac34d821c8326cf955028e7fb31d4cb2468dd292424",
+      "bytes": 48120,
+      "exact_construction": "actual_uploaded_bytes + b'\\r\\n'",
+      "CRLF_count": 953,
+      "bare_LF_count": 0,
+      "BOM": false,
+      "logical_lines": 953,
+      "code_literals_comments_unchanged_from_reviewed_upload": true
+    },
+    {
+      "variant": "same_upload_plus_LF",
+      "sha256": "78faeee6b9ccc4139cfe490d5ec571aa474c8353e704124711e213dd63f9773e",
+      "bytes": 48119,
+      "exact_construction": "actual_uploaded_bytes + b'\\n'",
+      "CRLF_count": 952,
+      "bare_LF_count": 1,
+      "BOM": false,
+      "logical_lines": 953,
+      "code_literals_comments_unchanged_from_reviewed_upload": true
+    }
+  ],
+  "semantic_review": {
+    "reference_review": "/workspace/analysis/set6-e03-compat-20261129/review.json",
+    "all_three_variants_are_same_previously_reviewed_indentation_variant": true,
+    "actual_Kotlin_code_changes": false,
+    "literal_changes": false,
+    "comment_text_changes": false,
+    "runtime_custom_changes": false,
+    "EOF_effect": "Only terminates the existing final line comment or leaves it unterminated at EOF; code/literals/comments remain identical.",
+    "source_payload_unchanged": true,
+    "runtime_or_backend_execution": "None performed by this review."
+  },
+  "conclusion": "Staged v3 is a manifest-only exact-hash compatibility extension. All previous rules and payloads are retained. The three additions are reproducible from the actual reviewed formatting-only upload, with no changes to code, literals, comments, helper validation, TXT payloads or UI splice behavior.",
+  "independent_second_review": "e03_lexical_check independently confirmed only E03 allowed_old_sha256 extends 5 to 8, all prior rules/order preserved, exact three raw variants reproducible, unchanged target and all 19 declared payloads.",
+  "root_reported_validation": {
+    "independently_executed_by_this_review": false,
+    "status": "PASS, as reported by root after this snapshot",
+    "compatibility_cases": 11,
+    "includes": [
+      "both actual uploads combined",
+      "actual E03 raw/no-EOF variant",
+      "actual E03 plus CRLF variant",
+      "actual E03 plus LF variant",
+      "semantic code edit rejected"
+    ],
+    "baseline_cases": 6,
+    "guard_cases": 18,
+    "rollback": "PASS"
+  }
+}

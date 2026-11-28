@@ -1,0 +1,28 @@
+{
+  "uploaded_E03_SHA256": "91a9918f221c85bb8984742fbfb9795e7b6a3aca6cec05160da84f4b908aa268",
+  "canonical_E03_SHA256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+  "uploaded_bytes": 48118,
+  "canonical_bytes": 48041,
+  "leading_indent_changed_lines": 23,
+  "code_comments_and_strings_unchanged": true,
+  "EOF_CRLF_missing": true,
+  "new_recognized_exact_variants": [
+    {
+      "variant": "uploaded-no-final-newline",
+      "SHA256": "91a9918f221c85bb8984742fbfb9795e7b6a3aca6cec05160da84f4b908aa268",
+      "bytes": 48118
+    },
+    {
+      "variant": "same-reviewed-format-with-CRLF",
+      "SHA256": "ffd09c861d6e9da07f69bac34d821c8326cf955028e7fb31d4cb2468dd292424",
+      "bytes": 48120
+    },
+    {
+      "variant": "same-reviewed-format-with-LF",
+      "SHA256": "78faeee6b9ccc4139cfe490d5ec571aa474c8353e704124711e213dd63f9773e",
+      "bytes": 48119
+    }
+  ],
+  "application_source_helpers_and_UI_splices_unchanged": true,
+  "unknown_code_changes_remain_rejected": true
+}

@@ -1,0 +1,84 @@
+{
+  "review_scope": "Independent read-only raw-byte and decoded-text comparison of fresh upload to current Set6 payload, Kakao315 baseline, and older uploaded variant. No source or artifact edits and no service/network requests.",
+  "files": {
+    "uploaded": {
+      "path": "/workspace/attachments/1905a2ca-2498-4030-b6c0-ec17ab20281e/ModuleMain.kt",
+      "byte_length": 27192,
+      "sha256": "afe67dd1c9c9441eee6f7b030c711520cc71c8f8735d1f64c194ca39ec040a4d",
+      "encoding": "UTF-8",
+      "utf8_bom": false,
+      "crlf_count": 561,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "final_newline": false
+    },
+    "current_payload": {
+      "path": "/workspace/projects/WheelProbe-set6-20261129/app/src/main/java/com/example/wheelprobe/ModuleMain.kt",
+      "byte_length": 27194,
+      "sha256": "98b94029c3b5e3e61979f484061329f4314227c5b565cd5fa6f7a1007915a009",
+      "encoding": "UTF-8",
+      "utf8_bom": false,
+      "crlf_count": 562,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "final_newline": true
+    },
+    "kakao315_baseline": {
+      "path": "/workspace/projects/WheelProbe-kakao315-20261125/app/src/main/java/com/example/wheelprobe/ModuleMain.kt",
+      "byte_length": 27133,
+      "sha256": "2d0468c1b60553d50011e05475605a32b4279d8fe53aa97c90791d67013c80ca",
+      "encoding": "UTF-8",
+      "utf8_bom": false,
+      "crlf_count": 561,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "final_newline": true
+    },
+    "older_uploaded": {
+      "path": "/workspace/attachments/e2071ae3-cb6f-43cf-bed3-539179f7838d/ModuleMain.kt",
+      "byte_length": 31477,
+      "sha256": "115304885213890c2e997ff8cab2e3ee7e4860687ac33feb11af6fcada268138",
+      "encoding": "UTF-8",
+      "utf8_bom": false,
+      "crlf_count": 635,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "final_newline": false
+    }
+  },
+  "uploaded_vs_current": {
+    "exact_relationship": "current_payload == uploaded + CRLF",
+    "only_difference": "Current payload has terminal CRLF (two bytes); fresh upload ends at final closing brace.",
+    "code_identical": true,
+    "custom_code_edits_present": false,
+    "bom_difference": false,
+    "line_ending_conversion": false
+  },
+  "uploaded_vs_kakao315": {
+    "code_difference": "Fresh upload includes !callData.callId.startsWith(\"TMAP:\") && in generic accepted-call fallback, between IDRIVE and LOGI exclusions. Current payload contains the same line.",
+    "code_difference_line_uploaded": 364,
+    "other_difference": "Fresh upload lacks terminal CRLF."
+  },
+  "uploaded_vs_older_upload": {
+    "code_identical": false,
+    "summary": "Older 31477-byte upload predates reviewed Logi native adapter, Kakao315 parsing/profile updates, and TMAP accepted-call exclusion; it is not the fresh upload variant."
+  },
+  "recommendation": {
+    "safe_to_add_exact_uploaded_raw_sha256_to_allowed_old_sha256": true,
+    "sha256_to_add": "afe67dd1c9c9441eee6f7b030c711520cc71c8f8735d1f64c194ca39ec040a4d",
+    "replacement_payload_sha256": "98b94029c3b5e3e61979f484061329f4314227c5b565cd5fa6f7a1007915a009",
+    "replacement_effect": "Adds a terminal CRLF; executable Kotlin content is already identical.",
+    "guard_requirement": "Allow only the exact reviewed raw SHA in the ModuleMain.kt manifest entry. Continue rejecting arbitrary custom edits, altered bytes, and tampered payloads."
+  },
+  "existing_manifest_entry": {
+    "path": "app/src/main/java/com/example/wheelprobe/ModuleMain.kt",
+    "sha256": "98b94029c3b5e3e61979f484061329f4314227c5b565cd5fa6f7a1007915a009",
+    "allowed_old_sha256": [
+      "115304885213890c2e997ff8cab2e3ee7e4860687ac33feb11af6fcada268138",
+      "1b560c055be5c4fa86666a2d0e16b9e5efad372c6751dd31f3e67f2f76dcb412",
+      "2d0468c1b60553d50011e05475605a32b4279d8fe53aa97c90791d67013c80ca"
+    ],
+    "allow_missing": false
+  },
+  "rejection_cause": "Fresh upload raw hash is neither target payload hash nor one of the three allowed_old_sha256 values; helper correctly rejects it under current manifest."
+}

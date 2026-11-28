@@ -1,0 +1,285 @@
+{
+  "review_scope": "Read-only byte/text comparison of actual uploaded E03.kt against current Set6 source, v2 payload, prior Tmap177 and Kakao315; no source/artifact mutation and no network/backend calls.",
+  "files": {
+    "upload": {
+      "path": "/workspace/attachments/dcb4fe17-61cf-4e25-86f8-995258d24be7/E03.kt",
+      "bytes": 48118,
+      "sha256": "91a9918f221c85bb8984742fbfb9795e7b6a3aca6cec05160da84f4b908aa268",
+      "encoding": "UTF-8",
+      "utf8_decodes_strictly": true,
+      "bom": false,
+      "line_ending": "CRLF only",
+      "crlf_count": 952,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "logical_lines": 953,
+      "terminal_newline": false,
+      "last_16_bytes_hex": "2028ecb59ceca28520ec8898eca09529"
+    },
+    "current_source": {
+      "path": "/workspace/projects/WheelProbe-set6-20261129/app/src/main/java/com/example/wheelprobe/E03.kt",
+      "bytes": 48041,
+      "sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+      "encoding": "UTF-8",
+      "utf8_decodes_strictly": true,
+      "bom": false,
+      "line_ending": "CRLF only",
+      "crlf_count": 953,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "logical_lines": 953,
+      "terminal_newline": true,
+      "last_16_bytes_hex": "ecb59ceca28520ec8898eca095290d0a"
+    },
+    "v2_bundle_payload": {
+      "path": "/workspace/artifacts/EUNORA-set6-20261129-v2/app/src/main/java/com/example/wheelprobe/E03.kt",
+      "bytes": 48041,
+      "sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+      "encoding": "UTF-8",
+      "utf8_decodes_strictly": true,
+      "bom": false,
+      "line_ending": "CRLF only",
+      "crlf_count": 953,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "logical_lines": 953,
+      "terminal_newline": true,
+      "last_16_bytes_hex": "ecb59ceca28520ec8898eca095290d0a"
+    },
+    "previous_tmap177_source": {
+      "path": "/workspace/projects/WheelProbe-tmap177-20261129/app/src/main/java/com/example/wheelprobe/E03.kt",
+      "bytes": 48041,
+      "sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+      "encoding": "UTF-8",
+      "utf8_decodes_strictly": true,
+      "bom": false,
+      "line_ending": "CRLF only",
+      "crlf_count": 953,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "logical_lines": 953,
+      "terminal_newline": true,
+      "last_16_bytes_hex": "ecb59ceca28520ec8898eca095290d0a"
+    },
+    "previous_kakao315_source": {
+      "path": "/workspace/projects/WheelProbe-kakao315-20261125/app/src/main/java/com/example/wheelprobe/E03.kt",
+      "bytes": 46057,
+      "sha256": "fadb2178ba08c5d53fa6cce35f2df65a51af4c746d12ab276ae861e9977c64e3",
+      "encoding": "UTF-8",
+      "utf8_decodes_strictly": true,
+      "bom": false,
+      "line_ending": "CRLF only",
+      "crlf_count": 1005,
+      "bare_lf_count": 0,
+      "bare_cr_count": 0,
+      "logical_lines": 1005,
+      "terminal_newline": true,
+      "last_16_bytes_hex": "ecb59ceca28520ec8898eca095290d0a"
+    }
+  },
+  "classification": {
+    "actual_Kotlin_code_changes": false,
+    "string_literal_changes": false,
+    "comment_text_changes": false,
+    "runtime_custom_changes": false,
+    "leading_whitespace_changes": true,
+    "EOF_newline_change": true,
+    "summary": "Only 23 leading-ASCII-space indentation changes and removal of final CRLF; code, literals, comments, and all internal line boundaries preserved."
+  },
+  "evidence": {
+    "same_logical_line_count": true,
+    "logical_lines": 953,
+    "all_corresponding_lines_equal_after_removing_only_leading_spaces_and_line_endings": true,
+    "changed_lines": [
+      {
+        "line": 63,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 103,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 104,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 108,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 113,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 184,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 16,
+        "upload_indent_spaces": 20
+      },
+      {
+        "line": 397,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 36,
+        "upload_indent_spaces": 38
+      },
+      {
+        "line": 466,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 15,
+        "upload_indent_spaces": 8
+      },
+      {
+        "line": 587,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 8,
+        "upload_indent_spaces": 12
+      },
+      {
+        "line": 588,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 8,
+        "upload_indent_spaces": 12
+      },
+      {
+        "line": 630,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 631,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 632,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 16,
+        "upload_indent_spaces": 20
+      },
+      {
+        "line": 633,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 20,
+        "upload_indent_spaces": 24
+      },
+      {
+        "line": 634,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 16,
+        "upload_indent_spaces": 20
+      },
+      {
+        "line": 635,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 16,
+        "upload_indent_spaces": 20
+      },
+      {
+        "line": 636,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 20,
+        "upload_indent_spaces": 24
+      },
+      {
+        "line": 637,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 24,
+        "upload_indent_spaces": 28
+      },
+      {
+        "line": 638,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 16,
+        "upload_indent_spaces": 20
+      },
+      {
+        "line": 639,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 640,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 8,
+        "upload_indent_spaces": 12
+      },
+      {
+        "line": 657,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 12,
+        "upload_indent_spaces": 16
+      },
+      {
+        "line": 917,
+        "kind": "leading_ASCII_space_only",
+        "current_indent_spaces": 16,
+        "upload_indent_spaces": 20
+      }
+    ],
+    "net_leading_space_bytes_added": 79,
+    "terminal_CRLF_removed_bytes": 2,
+    "net_file_size_change_bytes": 77,
+    "triple_quoted_literal_lines": [
+      40,
+      894
+    ],
+    "all_triple_quoted_literals_are_single_line": true,
+    "changed_lines_inside_multiline_string": false,
+    "block_comments_present": false,
+    "current_source_equals_v2_bundle_payload": true,
+    "current_source_equals_previous_tmap177_source": true,
+    "current_source_equals_previous_kakao315_source": false,
+    "current_source_without_final_CRLF_sha256": "e3921e4d38f2fcdcafcb3715d1171a349818f9e14fe82917d52e46d0f61e8c14",
+    "upload_equals_current_source_without_final_CRLF": false,
+    "independent_review": "/root/set6_uploaded_e03_review/e03_lexical_check independently confirmed 23 leading-space-only line differences, unchanged code/literals/comments, and missing EOF CRLF."
+  },
+  "manifest_before_change": {
+    "path": "/workspace/artifacts/EUNORA-set6-20261129-v2/update-manifest.json",
+    "E03_entry": {
+      "path": "app/src/main/java/com/example/wheelprobe/E03.kt",
+      "sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+      "allowed_old_sha256": [
+        "0bafe085479e2211552638d5ca8f74af5734e46c47fa331e2cf7880c1a01aa08",
+        "c66abaa4df9b0d9e8166a976eede43a83dcd482a1b556da305ee28fc52f9698b",
+        "d4b54086706563e8cc485e550ed7bebc140bc0380197be4686f7ba9fb5d19c3c",
+        "fadb2178ba08c5d53fa6cce35f2df65a51af4c746d12ab276ae861e9977c64e3",
+        "e3921e4d38f2fcdcafcb3715d1171a349818f9e14fe82917d52e46d0f61e8c14"
+      ],
+      "allow_missing": false
+    },
+    "upload_hash_already_accepted": false,
+    "rejection_reason": "Upload has unlisted raw SHA due reviewed indentation plus EOF formatting variant; v2 only added the unindented no-EOF variant e3921e4d... to this entry."
+  },
+  "recommended_safe_action": {
+    "safe_to_add_exact_uploaded_raw_sha256_to_allowed_old_sha256": true,
+    "path": "app/src/main/java/com/example/wheelprobe/E03.kt",
+    "sha256_to_add": "91a9918f221c85bb8984742fbfb9795e7b6a3aca6cec05160da84f4b908aa268",
+    "replacement_payload_sha256": "77a9a5f0d0c05c8acde2d79efc332ff4bf19d3f96a8e64c64b596cb219d42280",
+    "preserve_actual_custom_changes": "No actual custom code/string/comment/runtime changes were found in this uploaded file. Exact SHA recognition may replace reviewed formatting with canonical payload.",
+    "scope": "Add only the exact reviewed upload hash; retain current payload, existing allowlist values, helper validation, and application sources. Do not add general whitespace normalization, wildcard acceptance, force bypass, or runtime behavior.",
+    "suggested_validation": [
+      "Exercise helper with the actual uploaded E03.kt plus already-recognized files in an isolated copy.",
+      "Verify backup retains original 91a9918f... bytes and output E03.kt is canonical 77a9a5f0... payload.",
+      "Verify a one-byte code/literal/comment edit remains rejected before any project mutation.",
+      "Refresh package checksums and a compatibility review for the manifest-only revision."
+    ]
+  },
+  "review_artifacts": {
+    "brief_diff": "/workspace/analysis/set6-e03-compat-20261129/brief-diff.txt",
+    "unified_diff": "/workspace/analysis/set6-e03-compat-20261129/E03.unified.diff"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "actual_PowerShell_runtime": "Linux7.5.4",
+  "baseline_cases": 6,
+  "prior_guard_cases": 18,
+  "rollback": {
+    "status": "passed",
+    "injection": "local-only test helper throws after all file writes and deletions",
+    "all_original_files_restored": true,
+    "new_files_removed": true,
+    "MainActivity_backup_byte_exact": true
+  },
+  "compatibility_cases": [
+    {
+      "case": "actual-uploaded-ModuleMain",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "both-actual-uploaded-files",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "actual-E03-no-EOF",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "actual-E03-CRLF-EOF",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "actual-E03-LF-EOF",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "real-E03-code-edit-still-rejected",
+      "status": "passed",
+      "accepted": false,
+      "rejected_before_any_write": true
+    },
+    {
+      "case": "all-current-TXT-no-EOF-newlines",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "already-current-with-TXT-no-EOF-newlines",
+      "status": "passed",
+      "accepted": true,
+      "all_final_source_files_identical_and_backup_verified": true
+    },
+    {
+      "case": "unknown-edit-still-rejected",
+      "status": "passed",
+      "accepted": false,
+      "rejected_before_any_write": true
+    },
+    {
+      "case": "internal-newlines-LF-still-rejected",
+      "status": "passed",
+      "accepted": false,
+      "rejected_before_any_write": true
+    }
+  ],
+  "Kotlin_source_helpers_UI_patch_payloads_unchanged": true,
+  "new_build_required": false,
+  "reason": "OnlymanifestreviewedE03indentation/EOFvariantallowhashes; applicationcodeunchangedfromtestedSet6release"
+}
