@@ -1,0 +1,51 @@
+plugins {
+    alias(libs.plugins.android.application)
+    id("com.google.gms.google-services") version "4.4.4" apply false
+}
+
+// Add this app's Firebase configuration to app/google-services.json to enable push.
+// Periodic and startup update checks remain available during initial setup.
+if (file("google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
+android {
+    namespace = "com.example.wheelprobe"
+
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
+    }
+
+    defaultConfig {
+        applicationId = "com.example.wheelprobe"
+        minSdk = 32
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    implementation("com.google.firebase:firebase-messaging:24.1.1")
+    compileOnly(files("libs/libxposed-api-100.aar"))
+}

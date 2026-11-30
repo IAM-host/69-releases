@@ -1,0 +1,46 @@
+Worker src/index.js 변경할 부분만 표시한 차이입니다.
+아래 내용을 index.js 전체에 붙여넣지 마세요. 각 위치에서 - 줄을 + 줄로 교체하세요.
+관리자 식별정보가 포함된 기존 전체 파일은 공개 저장소에 올리지 않았습니다.
+
+--- src/index.js (기존)
++++ src/index.js (수정)
+@@ -1,6 +1,7 @@
+ import { handleOfficialUpdaterRequest } from "./official-updates.js";
+ import { normalizeRegion } from "./region-normalizer.js";
+ import { handleEunoraUpdaterRequest, getEunoraVersionInfo } from "./eunora-updates.js";
++import { retryEunoraUpdateSignals } from "./eunora-update-push.js";
+ import { handleOfficialLink } from "./official-link.js";
+ import { handleOfficialPush } from "./official-push.js";
+ import { handleOfficialPlayAlert } from "./official-play-alert.js";
+@@ -102,7 +103,7 @@
+ 
+       // EUNORA: authenticated APK release management; completely separate from OFFICIAL.
+       if (url.pathname === "/eunora/admin/releases") {
+-        return await handleEunoraUpdaterRequest(request, env);
++        return await handleEunoraUpdaterRequest(request, env, getAccessToken);
+       }
+ 
+       if (request.method === "OPTIONS") {
+@@ -146,10 +147,11 @@
+         return cors(json(result, result.ok ? 200 : 400));
+       }
+ 
+-      // EUNORA app update check: preserve the original response contract.
+-      // Until an admin publishes via /eunora/admin/releases, use legacy env values.
++      // EUNORA app update check: only advertise a committed managed release.
+       if (url.pathname === "/app-version") {
+-        return cors(json(await getEunoraVersionInfo(env)));
++        const response = json(await getEunoraVersionInfo(env));
++        response.headers.set("Cache-Control", "no-store");
++        return cors(response);
+       }
+ 
+       // 입금 문자
+@@ -175,6 +177,7 @@
+ 
+   async scheduled(event, env, ctx) {
+     ctx.waitUntil(expireMembers(env));
++    ctx.waitUntil(retryEunoraUpdateSignals(env, getAccessToken));
+   },
+ };
+ 

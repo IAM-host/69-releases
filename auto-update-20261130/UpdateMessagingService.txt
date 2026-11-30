@@ -1,0 +1,67 @@
+package com.example.wheelprobe
+
+import android.content.Context
+import android.util.Log
+import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
+import com.google.firebase.messaging.FirebaseMessagingService
+import com.google.firebase.messaging.RemoteMessage
+
+/** A signal only asks the updater to check its fixed server; it cannot choose an APK. */
+object UpdatePush {
+    private const val TOPIC = "eunora_self_updates_v1"
+    private const val PROJECT = "eunora-host"
+    private const val TAG = "EUNORA_UPDATE"
+    @Volatile private var subscribing = false
+    @Volatile private var subscribed = false
+
+    @Synchronized
+    fun start(context: Context) {
+        if (subscribing || subscribed) return
+        try {
+            val app = FirebaseApp.getApps(context.applicationContext)
+                .firstOrNull { it.name == FirebaseApp.DEFAULT_APP_NAME }
+                ?: FirebaseApp.initializeApp(context.applicationContext)
+            if (app == null) {
+                Log.w(TAG, "Push not configured: add this app's google-services.json")
+                return
+            }
+            if (app.options.projectId != PROJECT) {
+                Log.e(TAG, "Push Firebase project does not match the update server")
+                return
+            }
+            subscribing = true
+            FirebaseMessaging.getInstance().subscribeToTopic(TOPIC)
+                .addOnCompleteListener { result ->
+                    subscribing = false
+                    subscribed = result.isSuccessful
+                    if (result.isSuccessful) Log.i(TAG, "Update signal subscription ready")
+                    else Log.w(TAG, "Update signal subscription pending; Firebase will retry")
+                }
+        } catch (error: Exception) {
+            subscribing = false
+            Log.w(TAG, "Update signal setup failed: " + error.javaClass.simpleName)
+        }
+    }
+
+    fun tokenChanged(context: Context) {
+        subscribed = false
+        start(context)
+    }
+}
+
+class UpdateMessagingService : FirebaseMessagingService() {
+    override fun onNewToken(token: String) {
+        // FCM owns the token; never write it to logs or local source files.
+        UpdatePush.tokenChanged(applicationContext)
+    }
+
+    override fun onMessageReceived(message: RemoteMessage) {
+        if (message.data["kind"] != "eunora_self_update") return
+        val value = message.data["versionCode"] ?: return
+        if (!value.matches(Regex("[1-9][0-9]{0,9}"))) return
+        val expectedVersion = value.toIntOrNull() ?: return
+        if (expectedVersion <= AppUpdater.currentVersionCode(this)) return
+        AppUpdater.requestUpdate(applicationContext, expectedVersion)
+    }
+}
