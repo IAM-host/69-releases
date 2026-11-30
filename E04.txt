@@ -40,22 +40,6 @@ internal class CallmanerHookRegistry<T : Any> {
 }
 // END CALLMANER_PACKAGE_ROUTING
 
-@XposedHooker
-class CallmanerLatLngHooker : XposedInterface.Hooker {
-    companion object {
-        @JvmStatic
-        @BeforeInvocation
-        fun before(callback: XposedInterface.BeforeHookCallback) {
-            val pair = GpsSpoofState.activeLatLng() ?: return
-            val args = callback.args
-            if (args.size >= 2) {
-                args[0] = pair.first
-                args[1] = pair.second
-            }
-        }
-    }
-}
-
 // BEGIN CALLMANER_DATA_AND_STATE
 internal object CallmanerData {
     private val icon = Regex("#\\[[^]\\r\\n]*]")
@@ -601,8 +585,8 @@ private class CallmanerNativeBridge(private val classLoader: ClassLoader) {
         val fare = if (card) CallmanerData.preferredFare(text(item, "i"), text(item, "h"))
         else CallmanerData.fareWon(text(item, "e"))
         val coordinates = CallmanerData.pickupCoordinates(text(item, if (card) "e" else "c"))
-        // Decode without creating LatLng: the existing GPS constructor hook must
-        // not replace the pickup coordinate with the driver's spoofed position.
+        // Preserve the call's pickup coordinate. The native distance helper uses
+        // the driver's cached position, updated through the Location getters.
         val km = if (coordinates != null) CallmanerData.metersToKm(
             pickupDistance.invoke(null, coordinates.first, coordinates.second) as? Number)
         else if (!card) CallmanerData.metersToKm(field(item, "g") as? Number) else 0.0
@@ -1074,7 +1058,8 @@ class CallmanerIconListHooker : XposedInterface.Hooker {
 /**
  * 콜마너:
  * - MainService 등에서 location.getLatitude/Longitude 사용
- * - Location 훅으로 커버
+ * - Location getters change only the driver input in the verified native flow.
+ * - LatLng is also used for pickups/destinations; its constructors must stay untouched.
  */
 internal fun ModuleMain.installCallmanerGpsSpoof(classLoader: ClassLoader) {
     try {
@@ -1082,20 +1067,10 @@ internal fun ModuleMain.installCallmanerGpsSpoof(classLoader: ClassLoader) {
         CallmanerAcceptController.installSharedHook(locationClass.getMethod("getLatitude"), GpsLatitudeHooker::class.java)
         CallmanerAcceptController.installSharedHook(locationClass.getMethod("getLongitude"), GpsLongitudeHooker::class.java)
 
-        // MainService: es0.h = LatLng(lat, lng) — LatLng 생성 좌표 교체
-        val latLngClass = Class.forName(
-            "com.google.android.gms.maps.model.LatLng",
-            false,
-            classLoader
-        )
-        for (ctor in latLngClass.declaredConstructors) {
-            ctor.isAccessible = true
-            if (ctor.parameterTypes.size >= 2) {
-                CallmanerAcceptController.installSharedHook(ctor, CallmanerLatLngHooker::class.java)
-            }
-        }
-
-        ModuleMain.module?.log("CALLMANER: GPS spoof hooks installed (Location + LatLng)")
+        // MainService refreshes the driver cache from Location.getLatitude/Longitude.
+        // Rewriting every LatLng would also move each pickup to that same driver
+        // position and collapse all displayed pickup distances to zero.
+        ModuleMain.module?.log("CALLMANER: GPS hooks installed (Location only; order coordinates preserved)")
     } catch (t: Throwable) {
         ModuleMain.module?.log("CALLMANER: GPS spoof hook FAILED", t)
     }
