@@ -1,0 +1,28 @@
+{
+  "note": "Public-only software fixture. Not a TPM attestation or approved production key.",
+  "now": 1800000000,
+  "jwk": {
+    "kty": "RSA",
+    "n": "uPS9LBfWK5fexIX1kw2w4ohKT1d8NidDLuZP6VtLWyIKyqFqzhs_BcApQ2PoS2SFpU582Foi-yyc1gxgAX8YL8aKhZ9uGGQpvDSPtZljVWo8LVNdWQ9z9t1ySBkkzlcBSwtbmjBut-657_nwDJrTo2m9Y-DMgupRy0hbdyCxHFECgFWYuRhufqFptTZV5ME34cOYlVoQgNvbuU6rBLt_9fSmDyoEHZSKOUM83Q4jYAyMi9tfSbalrgCjQG-56Kd8j_tJjzh0QUDiG56sy7H2OcCJO1ze8W3bnqnNhyLK8yzoKbN0QE5GpVUtuBR-nLprpRfkFXlhH-w-pZfhp8gBrw",
+    "e": "AQAB"
+  },
+  "keyId": "87Wf_v8dsdzl6jJLpPh3xycWP56uUgmlnWE5pXRuxW0",
+  "payload": "eyJ2IjoxLCJhdWQiOiJodHRwczovL2V1bm9yYS13b3JrZXIuZXVub3JhLndvcmtlcnMuZGV2Iiwib3JpZ2luIjoiaHR0cHM6Ly9ldW5vcmEtaG9zdC53ZWIuYXBwIiwidWlkIjoiZml4dHVyZS1hZG1pbi1ub3QtYS1yZWFsLXVzZXIiLCJrZXlJZCI6Ijg3V2Zfdjhkc2R6bDZqSkxwUGgzeHljV1A1NnVVZ21sbldFNXBYUnV4VzAiLCJkZXZpY2VFcG9jaCI6MSwidG9rZW5IYXNoIjoiZTJkM2MxM2M4M2VlYjg3YzcyYzk4YmJiYjJmMDcxYWRjMTFhODQxMGIxMDUyODExOTJiOGQyZWY1Y2E5NDliNCIsIm1ldGhvZCI6IkdFVCIsInBhdGgiOiIvYWRtaW4vbWVtYmVycz9saW1pdD0yMCIsImJvZHlIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsIm5vbmNlIjoiV0w0UzVMc290QXVkRXFPeEkyX0Y4V1BpbEFiRUJtSlYyci1rckFaai0yUSIsImlhdCI6MTgwMDAwMDAwMCwiZXhwIjoxODAwMDAwMDYwfQ",
+  "decoded": {
+    "v": 1,
+    "aud": "https://eunora-worker.eunora.workers.dev",
+    "origin": "https://eunora-host.web.app",
+    "uid": "fixture-admin-not-a-real-user",
+    "keyId": "87Wf_v8dsdzl6jJLpPh3xycWP56uUgmlnWE5pXRuxW0",
+    "deviceEpoch": 1,
+    "tokenHash": "e2d3c13c83eeb87c72c98bbbb2f071adc11a8410b105281192b8d2ef5ca949b4",
+    "method": "GET",
+    "path": "/admin/members?limit=20",
+    "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nonce": "WL4S5LsotAudEqOxI2_F8WPilAbEBmJV2r-krAZj-2Q",
+    "iat": 1800000000,
+    "exp": 1800000060
+  },
+  "signingDigestHex": "c4ced9607734da80c86fca2f35fe4238e057810b5193d6577f2e15dd53f9de18",
+  "signature": "ZmyQ4_LJm-tCXcWzGc_3ggelrscP0rdiPPXl51Z-71x6-eJMfkN3COs7Ua7QW83MmslujquxWdoWNJSZljB-vTclUiC8FmZjldD8Qdw0bCVuQW4EnQwni31aGUkw4YMef4RiJ1RPFEs-K0NGxWItZnT1BvqmggYlA5plELDlwQ3piFhSbRrcv1PqOgtWtQKeHRAErkAcqtFbZlFBOShKEyat1agnt8JVvrxJtiTOHxVGrn93inuiQtaXyt7dvXSnHnYC2tlyUrFiNvulW9lSlvsQIZ6ibEOEHLTPI3Nwujrn7oDu0t12ls5LW_V4B2TxkVsM80UKeCM4gi8SKfeEyg"
+}
