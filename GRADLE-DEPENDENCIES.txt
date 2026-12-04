@@ -1,0 +1,9 @@
+﻿기존 app/build.gradle.kts의 dependencies 블록 안에 필요한 항목을 추가합니다.
+
+implementation("androidx.work:work-runtime-ktx:2.10.1")
+implementation("com.google.firebase:firebase-messaging:24.1.1")
+
+같은 라이브러리가 이미 설정되어 있으면 중복 추가하지 않습니다.
+Gradle 전체 파일이나 versionCode/서명 설정을 과거 예제로 덮어쓰지 않습니다.
+시작·복귀 시 확인은 FCM 설정 없이도 실행됩니다.
+기존 FCM을 사용할 때는 EUNORA 본앱의 google-services.json 및 google-services 플러그인 설정을 유지합니다.

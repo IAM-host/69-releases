@@ -1,0 +1,13 @@
+﻿검증 결과
+
+- 실제 StartupUpdateGate 및 MainActivity의 수명주기·승인 helper를 추출하여 38개 동작 검사 통과.
+- 승인/start 순서, 백그라운드 승인, 재진입, 중복 호출, 연결/만료 화면, 종료된 Activity 진입을 확인.
+- 앱 실행 소스 58개 중 MainActivity.kt / AppUpdater.kt만 변경. 나머지 56개 파일 동일.
+- 기존 다운로드·해시/서명 검증·설치·설치 결과 확인 엔진은 게이트 클래스 삽입을 제외하고 바이트 단위 동일.
+- 전체 최신 main의 Kotlin 컴파일 통과: Android SDK 36.1, AGP 9.3.1, Gradle 9.5, 실제 WorkManager 2.10.1 / Firebase Messaging 24.1.1 / libxposed API100.
+- 전체 앱 assembleDebug 빌드 통과: 리소스, Manifest 병합, dex, JNI 패키징과 검증용 APK 생성까지 확인.
+- 기존 E02의 nullable 상호운용 경고가 있으며 이번 변경 파일의 컴파일 오류는 없음.
+
+실제 휴대폰의 무인 설치는 실행하지 않았습니다.
+운영 버전 endpoint 조회는 이 환경의 네트워크 프록시가 차단하여 운영 서버 상태를 확인하지 못했습니다.
+실험용 debug APK는 사용자 배포본으로 제공하지 않습니다.
