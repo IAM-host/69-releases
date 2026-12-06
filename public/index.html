@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EUNORA</title>
+  <link rel="stylesheet" href="style.css?v=20261206-referral" />
+</head>
+<body>
+  <div id="login-view" class="view">
+    <div class="login-card">
+      <div class="brand">EUNORA</div>
+      <label class="field">
+        <span>아이디</span>
+        <input id="login-id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" />
+      </label>
+      <label class="field">
+        <span>비밀번호</span>
+        <input id="login-password" type="password" autocomplete="current-password" />
+      </label>
+      <button id="login-btn" class="btn primary block">로그인</button>
+      <p id="login-error" class="error-text" hidden></p>
+    </div>
+  </div>
+
+  <div id="app-view" class="view" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo">EUNORA</span>
+      </div>
+      <div class="topbar-right">
+        <span id="admin-name" class="muted"></span>
+        <button id="logout-btn" class="btn ghost">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="main-tabs" role="tablist">
+      <button type="button" class="main-tab active" data-page="members">회원</button>
+      <button type="button" class="main-tab" data-page="dashboard">대시보드</button>
+      <button type="button" class="main-tab" data-page="mileage">마일리지</button>
+      <button type="button" class="main-tab" data-page="finance">월 정산</button>
+      <button type="button" class="main-tab" data-page="errors">오류</button>
+      <button type="button" class="main-tab" data-page="notices">공지사항</button>
+      <button type="button" class="main-tab" data-page="inquiries">고객지원</button>
+      <button type="button" class="main-tab" data-page="updates">앱 업데이트</button>
+      <button type="button" class="main-tab" data-page="admin-devices">관리자 기기</button>
+    </nav>
+
+    <main class="main">
+      <section id="page-members" class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">회원</h1>
+            <p class="page-desc">가입·결제 상태 관리</p>
+          </div>
+          <div class="page-actions">
+            <input id="search-input" type="search" placeholder="이름·전화·지역 검색" />
+          </div>
+        </div>
+
+        <nav class="product-tabs" id="product-tabs" role="tablist">
+          <button class="tab active" data-product="all" type="button">전체 회원 <span class="tab-count" id="count-product-all">0</span></button>
+          <button class="tab" data-product="pantyche" type="button">PANTYCHE <span class="tab-count" id="count-product-pantyche">0</span></button>
+          <button class="tab" data-product="eunora" type="button">EUNORA <span class="tab-count" id="count-product-eunora">0</span></button>
+        </nav>
+
+        <nav class="status-tabs" role="tablist">
+          <button class="tab active" data-status="all" type="button">전체 <span class="tab-count" id="count-all">0</span></button>
+          <button class="tab" data-status="pending" type="button">승인 대기중 <span class="tab-count" id="count-pending">0</span></button>
+          <button class="tab" data-status="paid" type="button">결제완료 <span class="tab-count" id="count-paid">0</span></button>
+          <button class="tab" data-status="expired" type="button">만료 <span class="tab-count" id="count-expired">0</span></button>
+          <button class="tab" data-status="blocked" type="button">차단 <span class="tab-count" id="count-blocked">0</span></button>
+        </nav>
+
+        <section class="table-panel">
+          <div class="table-wrap">
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th>상태</th>
+                  <th>상품</th>
+                  <th>이름</th>
+                  <th>메인 전화번호</th>
+                  <th>보조 전화번호</th>
+                  <th>지역</th>
+                  <th>계좌번호</th>
+                  <th>기기코드</th>
+                  <th>초대코드</th>
+                  <th>마일리지</th>
+                  <th>가입일</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="member-tbody">
+                <tr class="empty-row"><td colspan="12">불러오는 중…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="page-dashboard" class="page" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">대시보드</h1>
+            <p class="page-desc">가입·상태 요약</p>
+          </div>
+        </div>
+
+        <nav class="dash-tabs" role="tablist">
+          <button type="button" class="dash-tab active" data-dash="summary">요약</button>
+          <button type="button" class="dash-tab" data-dash="signup">가입 추이</button>
+          <button type="button" class="dash-tab" data-dash="status">상태 비율</button>
+          <button type="button" class="dash-tab" data-dash="rank">지역·마일리지 순위</button>
+        </nav>
+
+        <div id="dash-summary" class="dash-pane">
+          <div class="stat-grid">
+            <div class="stat-card" data-filter="all">
+              <div class="stat-label">전체 회원</div>
+              <div class="stat-value" id="dash-total">0</div>
+            </div>
+            <div class="stat-card" data-filter="pending">
+              <div class="stat-label">승인 대기중</div>
+              <div class="stat-value" id="dash-pending">0</div>
+            </div>
+            <div class="stat-card" data-filter="paid">
+              <div class="stat-label">결제완료</div>
+              <div class="stat-value" id="dash-paid">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">최근 7일 신규</div>
+              <div class="stat-value" id="dash-week">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="dash-signup" class="dash-pane" hidden>
+          <div class="panel panel-single">
+            <div class="panel-title">최근 14일 가입</div>
+            <div id="chart-signup" class="bar-chart"></div>
+          </div>
+        </div>
+
+        <div id="dash-status" class="dash-pane" hidden>
+          <div class="panel panel-single">
+            <div class="panel-title">상태 비율</div>
+            <div id="status-bars" class="status-bars"></div>
+          </div>
+        </div>
+
+        <div id="dash-rank" class="dash-pane" hidden>
+          <div class="panel panel-single">
+            <div class="panel-title">지역 순위</div>
+            <div id="region-list" class="region-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-mileage" class="page" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">마일리지</h1>
+            <p class="page-desc">초대 적립 순위 · 초대한 회원</p>
+          </div>
+        </div>
+        <div class="mileage-layout">
+          <section class="table-panel mileage-rank-panel">
+            <div class="table-wrap">
+              <table class="member-table">
+                <thead>
+                  <tr>
+                    <th>순위</th>
+                    <th>이름</th>
+                    <th>상품</th>
+                    <th>마일리지</th>
+                    <th>초대</th>
+                  </tr>
+                </thead>
+                <tbody id="mileage-rank-tbody">
+                  <tr class="empty-row"><td colspan="5">불러오는 중…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section class="table-panel mileage-detail-panel">
+            <div class="mileage-detail-head">
+              <h2 id="mileage-detail-title">초대한 사람</h2>
+              <p id="mileage-detail-sub" class="page-desc">왼쪽에서 회원을 선택하세요.</p>
+            </div>
+            <div class="table-wrap">
+              <table class="member-table">
+                <thead>
+                  <tr>
+                    <th>이름</th>
+                    <th>지역</th>
+                    <th>전화번호</th>
+                    <th>상태</th>
+                  </tr>
+                </thead>
+                <tbody id="mileage-detail-tbody">
+                  <tr class="empty-row"><td colspan="4">선택된 회원이 없습니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    
+      <section id="page-errors" class="page" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">오류</h1>
+            <p class="page-desc">앱에서 전송된 오류 목록</p>
+          </div>
+        </div>
+        <section class="table-panel">
+          <div class="table-wrap">
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th>시간</th>
+                  <th>전화번호</th>
+                  <th>앱</th>
+                  <th>코드</th>
+                  <th>메시지</th>
+                </tr>
+              </thead>
+              <tbody id="error-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+
+      <!-- EUNORA OFFICIAL · 공지사항 관리 -->
+      <section id="page-notices" class="page" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">공지사항 관리</h1>
+            <p class="page-desc">EUNORA OFFICIAL에 표시할 공지를 작성하고 관리합니다.</p>
+          </div>
+          <div class="page-actions">
+            <button id="notice-new" class="btn primary" type="button">+ 새 공지</button>
+          </div>
+        </div>
+        <div class="official-layout">
+          <section class="official-panel">
+            <div class="official-panel-head">
+              <h2>공지 목록 <span id="notice-count" class="official-count">0</span></h2>
+              <select id="notice-filter" aria-label="공지 상태 필터">
+                <option value="all">전체</option>
+                <option value="published">게시 중</option>
+                <option value="draft">임시 저장</option>
+              </select>
+            </div>
+            <div id="notice-list" class="official-list" aria-live="polite">
+              <p class="official-empty">공지를 불러오는 중입니다.</p>
+            </div>
+          </section>
+          <section class="official-panel">
+            <div class="official-panel-head">
+              <h2 id="notice-editor-title">새 공지 작성</h2>
+              <span class="official-panel-kicker">EUNORA OFFICIAL</span>
+            </div>
+            <form id="notice-form" class="official-form">
+              <label class="field">
+                <span>분류</span>
+                <select id="notice-category" required>
+                  <option value="notice">공지</option>
+                  <option value="update">업데이트</option>
+                  <option value="guide">안내</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>제목</span>
+                <input id="notice-title" type="text" maxlength="120" required />
+              </label>
+              <label class="field">
+                <span>내용</span>
+                <textarea id="notice-body" rows="12" maxlength="20000" required></textarea>
+              </label>
+              <label class="field">
+                <span>게시 상태</span>
+                <select id="notice-status">
+                  <option value="draft">임시 저장</option>
+                  <option value="published">게시 중</option>
+                </select>
+              </label>
+              <div class="official-form-actions">
+                <button id="notice-delete" type="button" class="btn danger" hidden>공지 삭제</button>
+                <button id="notice-reset" type="button" class="btn ghost">작성 취소</button>
+                <button id="notice-save" type="submit" class="btn primary">공지 저장</button>
+              </div>
+              <p id="notice-message" class="official-message" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- EUNORA OFFICIAL · 고객지원 관리 -->
+      <section id="page-inquiries" class="page" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">고객지원 관리</h1>
+            <p class="page-desc">EUNORA OFFICIAL에서 접수된 문의를 확인하고 답변합니다.</p>
+          </div>
+        </div>
+        <div class="official-layout">
+          <section class="official-panel">
+            <div class="official-panel-head">
+              <h2>문의 목록 <span id="inquiry-count" class="official-count">0</span></h2>
+              <select id="inquiry-filter" aria-label="문의 상태 필터">
+                <option value="all">전체</option>
+                <option value="open">답변 대기</option>
+                <option value="answered">답변 완료</option>
+                <option value="closed">처리 완료</option>
+              </select>
+            </div>
+            <div class="official-search-wrap">
+              <input id="inquiry-search" type="search" placeholder="제목·이름·전화번호 검색" aria-label="문의 검색" />
+            </div>
+            <div id="inquiry-list" class="official-list" aria-live="polite">
+              <p class="official-empty">문의를 불러오는 중입니다.</p>
+            </div>
+            <p id="inquiry-list-message" class="official-list-message official-message" role="status" aria-live="polite" hidden></p>
+          </section>
+          <section class="official-panel">
+            <div class="official-panel-head">
+              <h2>문의 상세 및 답변</h2>
+            </div>
+            <div id="inquiry-detail-empty" class="official-empty official-detail-empty">왼쪽에서 문의를 선택하세요.</div>
+            <div id="inquiry-detail" class="official-detail" hidden>
+              <div class="official-detail-row">
+                <span class="official-muted">문의 제목</span>
+                <strong id="inquiry-detail-subject"></strong>
+              </div>
+              <div class="official-detail-row">
+                <span class="official-muted">구매자</span>
+                <span id="inquiry-detail-member"></span>
+              </div>
+              <div class="official-detail-row">
+                <span class="official-muted">접수일 / 상태</span>
+                <span id="inquiry-detail-meta"></span>
+              </div>
+              <div class="official-detail-text">
+                <span class="official-muted">문의 내용</span>
+                <p id="inquiry-detail-body"></p>
+              </div>
+              <form id="inquiry-reply-form" class="official-form">
+                <label class="field">
+                  <span>관리자 답변</span>
+                  <textarea id="inquiry-reply" rows="8" maxlength="20000" placeholder="구매자에게 보낼 답변을 입력하세요" required></textarea>
+                </label>
+                <div class="official-form-actions">
+                  <button id="inquiry-delete" type="button" class="btn danger">문의 삭제</button>
+                  <button id="inquiry-toggle-closed" type="button" class="btn ghost">처리 완료</button>
+                  <button id="inquiry-reply-save" type="submit" class="btn primary">답변 저장</button>
+                </div>
+                <p id="inquiry-message" class="official-message" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </section>
+        </div>
+      </section>
+
+
+      <section id="page-admin-devices" class="page" hidden>
+        <div class="page-header">
+          <div><h1 class="page-title">OFFICIAL 관리자 기기</h1></div>
+          <div class="page-actions"><button id="official-devices-refresh" class="btn ghost" type="button">새로고침</button></div>
+        </div>
+        <div class="official-device-panels">
+          <section class="official-device-panel">
+            <h2>승인 대기</h2>
+            <div id="official-devices-pending"></div>
+          </section>
+          <section class="official-device-panel">
+            <h2>등록된 기기 <span id="official-devices-count"></span></h2>
+            <div id="official-devices-active"></div>
+          </section>
+        </div>
+        <p id="official-devices-message" class="official-member-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="page-updates" class="page" hidden>
+        <div class="page-header update-page-header">
+          <h1 class="page-title">앱 업데이트</h1>
+        </div>
+        <div class="update-app-tabs" role="tablist" aria-label="배포 앱 선택">
+          <button class="update-app-tab active" type="button" role="tab" aria-selected="true" data-release-app="eunora">EUNORA</button>
+          <button class="update-app-tab" type="button" role="tab" aria-selected="false" data-release-app="official">EUNORA OFFICIAL</button>
+        </div>
+        <div class="official-update-layout">
+          <section class="official-panel official-update-status-panel">
+            <div class="official-panel-head"><h2>현재 배포 버전</h2></div>
+            <div class="official-update-status-body" aria-live="polite">
+              <div class="official-update-version is-muted" id="official-update-current">—</div>
+              <div class="official-update-details" id="official-update-details" hidden></div>
+            </div>
+          </section>
+          <section class="official-panel official-update-release-panel">
+            <div class="official-panel-head"><h2>새 버전 배포</h2></div>
+            <form class="official-update-form" id="official-update-form">
+              <div class="official-update-fields">
+                <label class="official-update-field" for="official-update-name">
+                  <span>버전 이름</span>
+                  <input id="official-update-name" type="text" required autocomplete="off" pattern="[0-9]+(\.[0-9]+)+" />
+                </label>
+                <label class="official-update-field" for="official-update-code">
+                  <span>버전 코드</span>
+                  <input id="official-update-code" type="number" min="1" step="1" required />
+                </label>
+              </div>
+              <div class="official-update-field">
+                <span>APK 파일</span>
+                <div class="official-update-file-row">
+                  <input id="official-update-apk" class="official-update-file-input" type="file" accept=".apk,application/vnd.android.package-archive" required />
+                  <label class="official-update-file-button" for="official-update-apk">파일 선택</label>
+                  <span class="official-update-file-name" id="official-update-file-name">선택된 파일 없음</span>
+                </div>
+              </div>
+              <div class="official-update-actions">
+                <button class="btn primary official-update-submit" type="submit" id="official-update-submit" disabled>배포</button>
+              </div>
+              <p id="official-update-message" class="official-message" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+        </div>
+        <section class="official-panel update-history-panel" aria-labelledby="update-history-title">
+          <div class="official-panel-head"><h2 id="update-history-title">배포 이력</h2></div>
+          <div class="update-history-scroll">
+            <table class="update-history-table">
+              <thead><tr><th>버전 이름</th><th>버전 코드</th><th>파일 크기</th><th>배포일</th><th>상태</th></tr></thead>
+              <tbody id="official-update-history"><tr><td colspan="5" class="update-history-empty">—</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+
+      <section id="page-finance" class="page" hidden>
+        <div class="page-header">
+          <div><h1 class="page-title">월 정산</h1></div>
+        </div>
+        <div class="finance-toolbar">
+          <label class="field inline"><span>정산월</span><input id="finance-month" type="month" aria-label="정산월" /></label>
+          <button id="finance-refresh" type="button" class="btn">새로고침</button>
+          <button id="finance-prepare" type="button" class="btn primary">지급 목록 확정</button>
+          <button id="finance-export" type="button" class="btn">지급 대기 목록 다운로드</button>
+        </div>
+        <p id="finance-message" class="finance-message" role="status" aria-live="polite" hidden></p>
+        <div class="finance-summary">
+          <div><span>지급 대기 회원</span><strong id="finance-recipient-count">0명</strong></div>
+          <div><span>지급 대기 총액</span><strong id="finance-pending-gross">0원</strong></div>
+          <div><span>실제 지급 예정액</span><strong id="finance-pending-net">0원</strong></div>
+        </div>
+        <section class="table-panel finance-panel">
+          <div class="finance-panel-head"><div><h2>회원별 정산</h2></div></div>
+          <div class="table-wrap"><table class="member-table finance-table"><thead><tr><th>회원</th><th>등록 계좌</th><th>적립 건수</th><th>총 적립금</th><th>공제액</th><th>실제 지급액</th><th>상태</th><th>완료 처리 시각</th><th>작업</th></tr></thead><tbody id="finance-settlement-tbody"></tbody></table></div>
+        </section>
+        <section id="finance-detail" class="finance-detail table-panel" hidden>
+          <div class="finance-panel-head"><h2 id="finance-detail-title">적립 내역</h2><button id="finance-detail-close" type="button" class="btn ghost">닫기</button></div>
+          <div id="finance-detail-body"></div>
+        </section>
+        <section class="table-panel finance-panel">
+          <div class="finance-panel-head"><div><h2>확인이 필요한 입금</h2></div></div>
+          <div class="table-wrap"><table class="member-table finance-table"><thead><tr><th>수신 시각</th><th>입금자</th><th>금액</th><th>승인할 회원</th><th>작업</th></tr></thead><tbody id="finance-deposit-tbody"></tbody></table></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">회원 상세</h2>
+        <button id="modal-close" class="btn icon" type="button">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="official-link-panel" class="official-member-link" hidden>
+        <button id="official-link-button" class="btn ghost" type="button">OFFICIAL<br>인증코드발급</button>
+        <strong id="official-link-code" class="official-member-code" hidden></strong>
+        <span id="official-link-message" class="official-member-message" aria-live="polite"></span>
+      </div>
+      <div class="modal-actions">
+        <label class="field inline">
+          <span>상태 변경</span>
+          <select id="modal-status">
+            <option value="pending">승인 대기중</option>
+            <option value="paid">결제완료</option>
+            <option value="expired">만료</option>
+            <option value="blocked">차단</option>
+          </select>
+        </label>
+        <div class="modal-actions-right">
+          <button id="modal-edit" class="btn ghost" type="button">수정</button>
+          <button id="modal-delete" class="btn danger" type="button">삭제</button>
+          <button id="modal-save" class="btn primary" type="button">저장</button>
+        </div>
+      </div>
+      <p id="modal-msg" class="error-text" hidden></p>
+    </div>
+  </div>
+
+
+  <div id="finance-payout-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="finance-payout-title" hidden>
+    <div class="modal-card finance-payout-card">
+      <div class="modal-head"><h2 id="finance-payout-title">지급 완료 처리</h2><button id="finance-payout-close" type="button" class="btn ghost">닫기</button></div>
+      <dl id="finance-payout-info" class="finance-payout-info"></dl>
+      <label class="field"><span>송금 확인 메모 / 거래번호</span><input id="finance-payout-reference" type="text" maxlength="200" /></label>
+      <label class="finance-confirm"><input id="finance-payout-confirm" type="checkbox" /><span>표시된 계좌와 실제 지급액을 확인했고 송금을 완료했습니다.</span></label>
+      <div class="finance-payout-actions"><button id="finance-payout-save" type="button" class="btn primary" disabled>지급 완료 기록</button></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <script src="config.js"></script>
+  <script src="pc-auth-client.js?v=20261203-pc4-1"></script>
+  <script src="pc-auth-store.js?v=20261203-pc4"></script>
+  <script src="official-admin.js?v=20261203-pc4"></script>
+  <script src="finance-admin.js?v=20261206-simple"></script>
+  <script src="app.js?v=20261206-simple"></script>
+  <script src="official-updates-admin.js?v=20261203-pc4"></script>
+  <script src="official-link-admin.js?v=20261203-pc4"></script>
+  <script src="official-admin-devices.js?v=20261203-pc4"></script>
+</body>
+</html>
