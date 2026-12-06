@@ -1,0 +1,13 @@
+{
+  "monthly_fee": 100000,
+  "reward_per_eunora_payment": 20000,
+  "first_renewal_reactivation": true,
+  "threshold": 120000,
+  "deduction_percent_of_total_at_or_above_threshold": 10,
+  "below_threshold_deduction": 0,
+  "close": "Asia/Seoul calendar month end",
+  "payout_window": "following month days1 through5 inclusive",
+  "payout_action": "manual actual bank transfer by administrator, then markpaid; no bank transfer performed by this implementation",
+  "preserve": "existing SMS-event deduplication,30dayactiveexpiryextension/reactivation,PCAuth and other app/update services",
+  "operating_data": "No production data mutation or deployment during implementation"
+}

@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scope": "Headless Chromium; actual admin HTML, app.js, pc-auth-store.js, finance-admin.js; all Firebase, TPM and Worker network traffic mocked.",
+  "checks": [
+    "PC-authenticated admin session initializes finance",
+    "tab opens and fetches current data",
+    "batch settlement preparation repeats until complete",
+    "pending bank snapshot refresh sends one command",
+    "server totals120000/12000/108000 rendered",
+    "monthend and1~5policy visible",
+    "settlement details rendered",
+    "payout requires actual-transfer checkbox",
+    "double-click sends one payout command",
+    "only pending payouts exported",
+    "CSV formula injection neutralized",
+    "legacy carry explicit once",
+    "unresolved referrer action uses chosenmember",
+    "manualapproval uses receiveddepositevent",
+    "desktop and390pxmobile render",
+    "stale month response rejected",
+    "logout clears personal data and rejects late response",
+    "no browser page errors",
+    "old10kRMW anddirectbalancewrites removed"
+  ],
+  "financeCommands": 38
+}

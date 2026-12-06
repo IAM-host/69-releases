@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "bundler": "esbuild",
+  "format": "esm",
+  "platform": "browser",
+  "bytes": 210165,
+  "sha256": "bd93d7bb2c497d1c9578f1f504a9046fa16349f312de26e1ca9024e03ddd5a88"
+}

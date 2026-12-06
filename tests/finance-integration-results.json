@@ -1,0 +1,40 @@
+{
+  "scope": "Actual finance module against an in-memory Firestore REST emulator. All external requests prohibited. No production data, actual TPM or bank transfers tested.",
+  "scenarios": 28,
+  "passed": [
+    "first payment atomically creates membership, payment, referral award and monthly accrual",
+    "active renewal extends the prior expiry and earns another 20000",
+    "expired and elapsed-paid reactivations start 30 days from the payment time",
+    "same event repeated and simultaneous automatic/manual confirmation credit only once",
+    "different simultaneous payments to one referrer retain both credits and logs",
+    "commit failure leaves no partial membership, payment or credit and safely retries",
+    "lost commit response cannot cause a second extension or referral credit on replay",
+    "legacy confirmed deposit is duplicate without retroactive credits",
+    "other products retain membership payment but do not award EUNORA referral earnings",
+    "missing and ambiguous referral codes approve payment with visible unresolved status",
+    "self-referral does not receive a financial credit",
+    "explicit unresolved referral resolution awards once",
+    "closed month settlement policy 100000 gross -> 100000 payable",
+    "closed month settlement policy 120000 gross -> 108000 payable",
+    "closed month settlement policy 140000 gross -> 126000 payable",
+    "Seoul month end separates credits at UTC15:00 exactly",
+    "payout deducts the closed snapshot only, retains new credits and cannot be repeated",
+    "opening balance import preserves total funds and cannot be credited twice",
+    "simultaneous payout confirmations debit the settlement exactly once",
+    "failed payout commit changes neither paid status, balance nor payment log",
+    "changed payout account blocks completion until an explicit pending-account refresh",
+    "one confirmed receipt cannot be reassigned to another member",
+    "client cannot override financial policy, balance or settlement totals",
+    "receipt identity is immutable and administrator actions require authenticated actor",
+    "account summary paginates instead of silently dropping later accounts",
+    "settlement preparation advances in bounded batches and retries skip existing snapshots",
+    "hundreds of settlement rows use paged collection reads instead of per-recipient requests",
+    "maximum-length member IDs support derived settlement IDs through detail, refresh and payout"
+  ],
+  "policy": {
+    "reward": 20000,
+    "threshold": 120000,
+    "deduction": "10% of whole gross at threshold",
+    "timezone": "Asia/Seoul"
+  }
+}

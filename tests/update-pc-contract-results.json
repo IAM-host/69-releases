@@ -1,0 +1,73 @@
+{
+  "scope": "Offline only: actual uploaded browser client, latest Worker PC protocol/Firebase verifier/publisher. Ephemeral RSA keys, in-memory nonce/KV stores, and every external request mocked. No operating-system TPM/D1/production deployment tested.",
+  "checks": 20,
+  "passed": [
+    "actual Firebase JWT authorizer one",
+    "actual Firebase JWT authorizer two",
+    "actual Firebase JWT authorizer other",
+    "challenge Firebase JWT validated",
+    "uploaded website signed query accepted by latest Worker",
+    "modified version header rejected against signed query",
+    "modified APK bytes rejected against signed body hash",
+    "APK upload above 30MiB declared length rejected",
+    "actual TPM signature and one-use nonce verified",
+    "PC verification preserves original request body for publisher",
+    "same signed upload cannot replay",
+    "publisher receives original complete APK body",
+    "publisher emits EUNORA-only FCM hint after publication",
+    "actual publisher returns release success for uploaded-web request",
+    "canonical publisher metadata matches exact APK bytes and declared code",
+    "FCM accepted status is separate release result",
+    "public app-version meets current EUNORA updater metadata contract",
+    "CORS permits X-Version-Code",
+    "CORS permits X-Version-Name",
+    "CORS permits X-APK-File-Name"
+  ],
+  "browserEvents": [
+    {
+      "stage": "challenge",
+      "method": "POST",
+      "path": "/eunora/admin/releases?pc_vc=16&pc_vn=1.0.14&pc_fn=app-release.apk"
+    },
+    {
+      "stage": "release",
+      "path": "/eunora/admin/releases?pc_vc=16&pc_vn=1.0.14&pc_fn=app-release.apk",
+      "headers": [
+        "authorization",
+        "content-type",
+        "origin",
+        "x-apk-file-name",
+        "x-eunora-pc-challenge",
+        "x-eunora-pc-signature",
+        "x-version-code",
+        "x-version-name"
+      ]
+    }
+  ],
+  "networkStages": [
+    {
+      "url": "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com",
+      "method": "GET"
+    },
+    {
+      "url": "https://api.github.com/repos/IAM-host/69-releases/releases/tags/v1.0.14",
+      "method": "GET"
+    },
+    {
+      "url": "https://api.github.com/repos/IAM-host/69-releases/releases",
+      "method": "POST"
+    },
+    {
+      "url": "https://uploads.github.com/repos/IAM-host/69-releases/releases/9001/assets?name=EUNORA-v1.0.14.apk",
+      "method": "POST"
+    },
+    {
+      "url": "https://api.github.com/repos/IAM-host/69-releases/releases/9001",
+      "method": "PATCH"
+    },
+    {
+      "url": "https://fcm.googleapis.com/v1/projects/eunora-host/messages:send",
+      "method": "POST"
+    }
+  ]
+}

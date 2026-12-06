@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scenarios": 10,
+  "checks": [
+    "actual /deposit-sms confirms membership, referral and monthly balance; replay has no extra effect",
+    "actual SMS renewal receives another award and extends from the previous expiry",
+    "unmatched SMS stays in inbox; verified manual matching and later SMS replay share the same event",
+    "SMS rejects an altered receipt identity and never rewards twice",
+    "SMS authentication failure stops before any OAuth or Firestore access",
+    "finance adapter rejects missing verified actor before any OAuth or Firestore access",
+    "generic balance and mileage-log writes cannot bypass finance actions",
+    "generic status edit cannot approve a pending payment",
+    "generic deletion blocks members with unsettled referral balances",
+    "member credit racing with deletion fails the stale delete and preserves the credited balance"
+  ],
+  "scope": "Actual Worker.fetch /deposit-sms and handleAdminFirestore; generated ephemeral OAuth signing key, in-memory Firestore, all network mocked; no production calls."
+}

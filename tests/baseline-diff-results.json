@@ -1,0 +1,33 @@
+{
+  "changedOrNewSources": [
+    "admin/public/app.js",
+    "admin/public/finance-admin.js",
+    "admin/public/index.html",
+    "admin/public/style.css",
+    "worker/src/index.js",
+    "worker/src/pc-auth-controller.js",
+    "worker/src/pc-auth-firestore.js",
+    "worker/src/referral-finance.js"
+  ],
+  "unchangedSources": [
+    "admin/public/404.html",
+    "admin/public/config.js",
+    "admin/public/official-admin-devices.js",
+    "admin/public/official-admin.js",
+    "admin/public/official-link-admin.js",
+    "admin/public/official-updates-admin.js",
+    "admin/public/pc-auth-client.js",
+    "admin/public/pc-auth-store.js",
+    "worker/src/admin-web-identity.js",
+    "worker/src/eunora-update-push.js",
+    "worker/src/eunora-updates.js",
+    "worker/src/official-link.js",
+    "worker/src/official-play-alert.js",
+    "worker/src/official-push.js",
+    "worker/src/official-updates.js",
+    "worker/src/pc-auth-d1.js",
+    "worker/src/pc-auth-tray-status.js",
+    "worker/src/pc-auth.mjs",
+    "worker/src/region-normalizer.js"
+  ]
+}

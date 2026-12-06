@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eunora-worker",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-14",
+  "observability": {
+    "enabled": true,
+    "redact_query_string": false
+  },
+  "upload_source_maps": true,
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS",
+      "id": "409288b16d524e589ce0aa6cd2e885e7"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "PC_AUTH_DB",
+      "database_name": "eunora-pc-auth",
+      "database_id": "b65030a1-3a96-4d81-8205-3b30e537bccb"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 0 * * *"
+    ]
+  },
+  "vars": {
+    "OFFICIAL_ADMIN_ORIGIN": "https://eunora-host.web.app",
+    "OFFICIAL_GITHUB_REPO": "IAM-host/eunora-official-releases",
+    "PC_AUTH_ENFORCE": "true"
+  }
+}
