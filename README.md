@@ -34,8 +34,9 @@ npx firebase-tools deploy --only hosting --project eunora-host
 
 ### 3. EUNORA 앱
 
-압축 안 android/app/src/main/java/com/example/wheelprobe의 MainActivity.kt와 MemberLicense.kt 두 파일을
+압축 안 android/app/src/main/java/com/example/wheelprobe의 MainActivity.kt, MemberLicense.kt, AppUpdater.kt를
 기존 Android Studio 프로젝트의 app/src/main/java/com/example/wheelprobe에 덮어씁니다.
+MainActivity.kt가 AppUpdater.kt의 StartupUpdateGate를 사용합니다. 이전 ZIP의 두 파일을 이미 적용했다면 AppUpdater.kt만 추가로 교체합니다.
 기존 앱 서명을 유지하고, 현재 배포한 것보다 높은 versionCode로 새 APK를 빌드해 설치·배포합니다.
 관리자 웹만 배포해서는 휴대폰 앱의 새 버튼이 생기지 않으므로 새 APK 적용이 필요합니다.
 검증용 별도 빌드 설정이나 다른 서명 APK는 전달본에 포함하지 않았습니다.
