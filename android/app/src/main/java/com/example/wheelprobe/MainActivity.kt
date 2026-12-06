@@ -218,7 +218,7 @@ class MainActivity : Activity() {
             return
         }
 
-        if (!MemberLicense.hasSessionCredential(this)) {
+        if (!MemberLicense.hasSavedConnection(this)) {
             showConnectionScreen()
             return
         }
@@ -1094,7 +1094,8 @@ class MainActivity : Activity() {
             typeface = Typeface.create("sans-serif", Typeface.NORMAL)
         })
 
-        val firstInput = addConnectionInput(
+        val retryingExistingConnection = !administrator && MemberLicense.hasExistingConnection(this)
+        val firstInput = if (retryingExistingConnection) null else addConnectionInput(
             root,
             if (administrator) "이름" else "연결 코드",
             dp(56),
@@ -1107,14 +1108,17 @@ class MainActivity : Activity() {
         } else null
 
         val errorView = TextView(this).apply {
-            text = errorMessage.orEmpty()
+            text = errorMessage ?: if (retryingExistingConnection) {
+                "이용 상태를 다시 확인해 주세요."
+            } else ""
             textSize = 13f
             setTextColor(Color.parseColor("#F87171"))
             setPadding(0, dp(14), 0, dp(8))
         }
 
+        val action = if (retryingExistingConnection) "다시 확인" else "확인"
         val button = Button(this).apply {
-            text = "확인"
+            text = action
             setAllCaps(false)
             setTextColor(ivory)
             stateListAnimator = null
@@ -1126,7 +1130,7 @@ class MainActivity : Activity() {
                 radiusDp = 14
             )
             setOnClickListener {
-                val input = firstInput.text.toString().trim()
+                val input = firstInput?.text?.toString()?.trim().orEmpty()
                 val phone = phoneInput?.text?.toString()
                 if (phone != null && (input.length < 2 || AdminPass.normalizePhone(phone).length < 10)) {
                     errorView.text = "이름과 전화번호를 확인해 주세요."
@@ -1138,9 +1142,12 @@ class MainActivity : Activity() {
                 fun onComplete(allowed: Boolean, message: String, status: String) {
                     if (isFinishing || isDestroyed || !isAttachedToWindow) return
                     isEnabled = true
-                    text = "확인"
-                    if (allowed || status == "expired") showMemberAccess(allowed, message, status)
-                    else errorView.text = message
+                    text = action
+                    if (allowed || status == "expired" || (retryingExistingConnection && status == "unlinked")) {
+                        showMemberAccess(allowed, message, status)
+                    } else {
+                        errorView.text = message
+                    }
                 }
 
                 if (phone != null) {
@@ -1151,7 +1158,7 @@ class MainActivity : Activity() {
                         }
                         onComplete(approved, "관리자 계정을 확인해 주세요.", "admin")
                     }
-                } else if (input.isBlank() && MemberLicense.hasSessionCredential(this@MainActivity)) {
+                } else if (input.isBlank() && MemberLicense.hasSavedConnection(this@MainActivity)) {
                     MemberLicense.checkOnline(this@MainActivity, ::onComplete)
                 } else {
                     MemberLicense.link(this@MainActivity, input, ::onComplete)

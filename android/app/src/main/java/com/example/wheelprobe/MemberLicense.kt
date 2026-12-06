@@ -31,6 +31,8 @@ object MemberLicense {
     private const val PREF = "eunora_license"
     private const val KEY_BOUND = "bound"
     private const val KEY_VERIFIED_SESSION = "verified_session"
+    private const val KEY_CODE_SESSION_STARTED = "code_session_started"
+    private const val KEY_VERIFIED_EXISTING_DEVICE = "verified_existing_device"
     private const val KEY_NAME = "name"
     private const val KEY_PHONE = "phone"
     private const val KEY_MEMBER_ID = "member_id"
@@ -56,7 +58,10 @@ object MemberLicense {
     private val cacheLock = Any()
     private val mileageRedemptionInFlight = AtomicBoolean(false)
 
-    private data class SessionCredential(val secret: String, val codeDigest: String)
+    private sealed interface Connection {
+        data class Code(val secret: String, val codeDigest: String) : Connection
+        data class Existing(val deviceId: String, val memberId: String, val phone: String) : Connection
+    }
 
     private fun deviceId(context: Context): String? =
         Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
@@ -64,7 +69,7 @@ object MemberLicense {
     private fun sessionFile(context: Context) =
         AtomicFile(File(context.noBackupFilesDir, "eunora_session.json"))
 
-    private fun readCredential(context: Context): SessionCredential? = synchronized(cacheLock) {
+    private fun readCredential(context: Context): Connection.Code? = synchronized(cacheLock) {
         val data = try {
             JSONObject(sessionFile(context).readFully().toString(Charsets.UTF_8))
         } catch (_: IOException) {
@@ -75,11 +80,11 @@ object MemberLicense {
         val secret = data.optString("secret")
         val codeDigest = data.optString("codeDigest")
         if (secretPattern.matches(secret) && secretPattern.matches(codeDigest)) {
-            SessionCredential(secret, codeDigest)
+            Connection.Code(secret, codeDigest)
         } else null
     }
 
-    private fun saveCredential(context: Context, credential: SessionCredential) {
+    private fun saveCredential(context: Context, credential: Connection.Code) {
         synchronized(cacheLock) {
             val file = sessionFile(context)
             val content = JSONObject().put("secret", credential.secret)
@@ -109,23 +114,59 @@ object MemberLicense {
         }
     }
 
-    fun hasSessionCredential(context: Context): Boolean = readCredential(context) != null
-
-    private fun isVerified(context: Context, credential: SessionCredential): Boolean {
+    private fun currentConnection(context: Context): Connection? = synchronized(cacheLock) {
+        readCredential(context)?.let { return@synchronized it }
         val store = prefs(context)
-        return store.getBoolean(KEY_BOUND, false) &&
-            store.getString(KEY_VERIFIED_SESSION, "") == sha256(credential.secret)
+        val file = sessionFile(context).baseFile
+        val hasCodeHistory = store.getBoolean(KEY_CODE_SESSION_STARTED, false) ||
+            store.contains(KEY_VERIFIED_SESSION) || file.exists() ||
+            File(file.path + ".new").exists() || File(file.path + ".bak").exists()
+        val memberId = store.getString(KEY_MEMBER_ID, "").orEmpty()
+        val deviceId = deviceId(context).orEmpty().trim()
+        if (!supportsExistingMemberBinding(
+                hasCodeHistory, store.getBoolean(KEY_BOUND, false), memberId, deviceId
+            ) || store.getString(KEY_PRODUCT, PRODUCT) != PRODUCT) {
+            return@synchronized null
+        }
+        Connection.Existing(deviceId, memberId, store.getString(KEY_PHONE, "").orEmpty())
+    }
+
+    fun hasSavedConnection(context: Context): Boolean = currentConnection(context) != null
+
+    fun hasExistingConnection(context: Context): Boolean = currentConnection(context) is Connection.Existing
+
+    private fun isVerified(context: Context, connection: Connection): Boolean {
+        val store = prefs(context)
+        if (!store.getBoolean(KEY_BOUND, false)) return false
+        return when (connection) {
+            is Connection.Code -> store.getString(KEY_VERIFIED_SESSION, "") == sha256(connection.secret)
+            is Connection.Existing -> store.getString(KEY_VERIFIED_EXISTING_DEVICE, "") ==
+                sha256(connection.deviceId + "|" + connection.memberId)
+        }
     }
 
     fun isLocallyBound(context: Context): Boolean = synchronized(cacheLock) {
-        readCredential(context)?.let { isVerified(context, it) } == true
+        when (val connection = currentConnection(context)) {
+            is Connection.Code -> isVerified(context, connection)
+            is Connection.Existing -> isVerified(context, connection) && canReadMemberInfo(context)
+            null -> false
+        }
     }
 
-    private fun invalidateSession(context: Context, credential: SessionCredential, discard: Boolean) {
+    private fun invalidateSession(context: Context, credential: Connection.Code, discard: Boolean) {
         synchronized(cacheLock) {
             if (readCredential(context) != credential) return
             if (discard) sessionFile(context).delete()
             prefs(context).edit().remove(KEY_VERIFIED_SESSION)
+                .putBoolean(KEY_CODE_SESSION_STARTED, true)
+                .putBoolean(KEY_BOUND, false).putBoolean(KEY_ALLOWED, false).commit()
+        }
+    }
+
+    private fun invalidateExistingConnection(context: Context, existing: Connection.Existing) {
+        synchronized(cacheLock) {
+            if (currentConnection(context) != existing) return
+            prefs(context).edit().remove(KEY_VERIFIED_EXISTING_DEVICE)
                 .putBoolean(KEY_BOUND, false).putBoolean(KEY_ALLOWED, false).commit()
         }
     }
@@ -133,14 +174,13 @@ object MemberLicense {
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREF, Context.MODE_PRIVATE)
 
-    private fun saveSuccess(context: Context, credential: SessionCredential, json: JSONObject) {
+    private fun saveSuccess(context: Context, connection: Connection, json: JSONObject) {
         synchronized(cacheLock) {
             val store = prefs(context)
             val previousIdentity = redemptionIdentity(context)
             val nextIdentity = json.optString("memberId") + "|" + PRODUCT
             val edit = store.edit()
                 .putBoolean(KEY_BOUND, true)
-                .putString(KEY_VERIFIED_SESSION, sha256(credential.secret))
                 .putString(KEY_NAME, json.optString("name"))
                 .putString(KEY_PHONE, json.optString("phone"))
                 .putString(KEY_MEMBER_ID, json.optString("memberId"))
@@ -155,6 +195,14 @@ object MemberLicense {
                 .putString(KEY_STATUS, json.optString("status"))
                 .putInt(KEY_REF_ACTIVE, json.optInt("referralActive", 0))
                 .putInt(KEY_REF_TOTAL, json.optInt("referralTotal", 0))
+            when (connection) {
+                is Connection.Code -> edit
+                    .putBoolean(KEY_CODE_SESSION_STARTED, true)
+                    .putString(KEY_VERIFIED_SESSION, sha256(connection.secret))
+                    .remove(KEY_VERIFIED_EXISTING_DEVICE)
+                is Connection.Existing -> edit.putString(KEY_VERIFIED_EXISTING_DEVICE,
+                    sha256(connection.deviceId + "|" + connection.memberId))
+            }
             if (previousIdentity != nextIdentity) {
                 edit.remove(KEY_REDEEM_REQUEST).remove(KEY_REDEEM_OWNER)
             }
@@ -236,13 +284,17 @@ object MemberLicense {
             ?: return LicenseResult(false, "기기를 확인하지 못했습니다.", "error")
         val codeDigest = sha256(code)
         val credential = readCredential(context)?.takeIf { it.codeDigest == codeDigest }
-            ?: SessionCredential(hex(ByteArray(32).also(secureRandom::nextBytes)), codeDigest)
+            ?: Connection.Code(hex(ByteArray(32).also(secureRandom::nextBytes)), codeDigest)
                 .also { saveCredential(context, it) }
+        if (!prefs(context).getBoolean(KEY_CODE_SESSION_STARTED, false) &&
+            !prefs(context).edit().putBoolean(KEY_CODE_SESSION_STARTED, true).commit()) {
+            return LicenseResult(false, "연결 정보를 저장하지 못했습니다. 다시 시도해 주세요.", "error")
+        }
         val response = postJson("/eunora/link/redeem", JSONObject()
             .put("code", code).put("sessionToken", credential.secret).put("deviceId", deviceId))
         if (response.code in 200..299 && response.body.optBoolean("ok", false)) {
             val profile = response.body.optJSONObject("profile")
-            if (profile != null && isValidProfile(profile)) return saveSessionProfile(context, credential, profile)
+            if (profile != null && isValidProfile(profile)) return saveCheckedProfile(context, credential, profile)
         }
         val error = response.body.optString("error")
         val message = when (error) {
@@ -277,36 +329,56 @@ object MemberLicense {
     ) {
         val appContext = context.applicationContext
         executor.execute {
-            val credential = readCredential(appContext)
-            val result = if (credential == null) {
-                LicenseResult(false, "연결 코드를 입력해 주세요.", "unlinked")
-            } else {
-                try {
-                    checkSession(appContext, credential, allowOffline)
-                } catch (_: IOException) {
-                    unavailableSession(appContext, credential, allowOffline)
+            val connection = currentConnection(appContext)
+            val result = try {
+                when (connection) {
+                    is Connection.Code -> checkSession(appContext, connection, allowOffline)
+                    is Connection.Existing -> checkExistingConnection(appContext, connection, allowOffline)
+                    null -> LicenseResult(false, "연결 코드를 입력해 주세요.", "unlinked")
                 }
+            } catch (_: IOException) {
+                unavailableSession(appContext, connection, allowOffline)
             }
             mainHandler.post { onResult(result.allowed, result.message, result.status) }
         }
     }
 
+    private fun checkExistingConnection(
+        context: Context,
+        existing: Connection.Existing,
+        allowOffline: Boolean
+    ): LicenseResult {
+        val response = postJson("/check-device", existingRequest(existing))
+        val profile = response.body
+        val accepted = response.code in 200..299 && profile.optBoolean("ok", false)
+        if (accepted && isValidProfile(profile) && profile.optString("memberId") == existing.memberId) {
+            return saveCheckedProfile(context, existing, profile)
+        }
+        if (response.isTemporaryFailure()) return unavailableSession(context, existing, allowOffline)
+        if (response.isAuthorizationFailure() || profile.opt("bound") == false ||
+            (accepted && profile.optString("memberId") != existing.memberId)) {
+            invalidateExistingConnection(context, existing)
+            return LicenseResult(false, "기기 연결을 확인해 주세요.", "unlinked")
+        }
+        return LicenseResult(false, "이용 상태를 확인하지 못했습니다. 다시 시도해 주세요.", "error")
+    }
+
     private fun checkSession(
         context: Context,
-        credential: SessionCredential,
+        credential: Connection.Code,
         allowOffline: Boolean
     ): LicenseResult {
         val response = postJson("/eunora/session", JSONObject(), credential.secret)
         val profile = response.body
         if (response.code in 200..299 && profile.optBoolean("ok", false) && isValidProfile(profile)) {
-            return saveSessionProfile(context, credential, profile)
+            return saveCheckedProfile(context, credential, profile)
         }
         if (response.isAuthorizationFailure()) {
             // A pending code may still be usable if its original request never reached the server.
             invalidateSession(context, credential, discard = response.code == 401 && isVerified(context, credential))
             return LicenseResult(false, "기기 연결을 확인해 주세요.", "unlinked")
         }
-        if (response.code >= 500 || response.code in setOf(408, 425, 429)) {
+        if (response.isTemporaryFailure()) {
             return unavailableSession(context, credential, allowOffline)
         }
         return LicenseResult(false, "이용 상태를 확인하지 못했습니다. 다시 시도해 주세요.", "error")
@@ -319,12 +391,12 @@ object MemberLicense {
             profile.opt("allowed") is Boolean && profile.optString("status").isNotBlank() &&
             profile.has("mileageAvailable")
 
-    private fun saveSessionProfile(
+    private fun saveCheckedProfile(
         context: Context,
-        credential: SessionCredential,
+        connection: Connection,
         profile: JSONObject
     ): LicenseResult {
-        saveSuccess(context, credential, profile)
+        saveSuccess(context, connection, profile)
         val status = profile.optString("status")
         return when {
             profile.optBoolean("allowed", false) && status == "paid" ->
@@ -338,10 +410,10 @@ object MemberLicense {
 
     private fun unavailableSession(
         context: Context,
-        credential: SessionCredential,
+        connection: Connection?,
         allowOffline: Boolean
     ): LicenseResult {
-        if (allowOffline && isVerified(context, credential)) {
+        if (allowOffline && connection != null && isVerified(context, connection)) {
             val cached = localProfile(context)
             val expiry = try {
                 Instant.parse(cached.expiresAt)
@@ -359,10 +431,41 @@ object MemberLicense {
         return LicenseResult(false, "이용 상태를 확인하지 못했습니다. 다시 시도해 주세요.", "error")
     }
 
+    private fun existingRequest(existing: Connection.Existing, body: JSONObject = JSONObject()) =
+        body.put("deviceId", existing.deviceId)
+            .put("phone", existing.phone.replace(Regex("\\D"), ""))
+            .put("product", PRODUCT)
+
+    private fun postMemberJson(connection: Connection, path: String, body: JSONObject = JSONObject()) =
+        when (connection) {
+            is Connection.Code -> postJson("/eunora$path", body, connection.secret)
+            is Connection.Existing -> postJson(path, existingRequest(connection, body))
+        }
+
+    private fun canReadMemberInfo(context: Context): Boolean {
+        val store = prefs(context)
+        return when (store.getString(KEY_STATUS, "")) {
+            "expired" -> true
+            "paid" -> store.getBoolean(KEY_ALLOWED, false)
+            else -> false
+        }
+    }
+
     private fun memberRequest(context: Context, path: String): JSONObject {
-        val credential = readCredential(context) ?: return JSONObject()
-        val response = postJson(path, JSONObject(), credential.secret)
-        if (response.isAuthorizationFailure()) invalidateSession(context, credential, discard = response.code == 401)
+        val connection = currentConnection(context) ?: return JSONObject()
+        if (connection is Connection.Existing && (!isVerified(context, connection) || !canReadMemberInfo(context))) {
+            return JSONObject()
+        }
+        val response = postMemberJson(connection, path)
+        when (connection) {
+            is Connection.Code -> if (response.isAuthorizationFailure()) {
+                invalidateSession(context, connection, discard = response.code == 401)
+            }
+            is Connection.Existing -> if (response.isAuthorizationFailure() ||
+                response.body.optString("error") == "등록된 기기가 아닙니다") {
+                invalidateExistingConnection(context, connection)
+            }
+        }
         return response.body
     }
 
@@ -386,7 +489,7 @@ object MemberLicense {
     ) {
         executor.execute {
             try {
-                val res = memberRequest(context, "/eunora/my-referrals")
+                val res = memberRequest(context, "/my-referrals")
                 val list = mutableListOf<ReferralItem>()
                 if (res.optBoolean("ok", false)) {
                     val arr = res.optJSONArray("items")
@@ -417,7 +520,7 @@ object MemberLicense {
     ) {
         executor.execute {
             try {
-                val res = memberRequest(context, "/eunora/my-mileage")
+                val res = memberRequest(context, "/my-mileage")
                 val list = mutableListOf<MileageItem>()
                 var balance = prefs(context).getInt(KEY_MILEAGE, 0)
                 if (res.optBoolean("ok", false)) {
@@ -466,6 +569,7 @@ object MemberLicense {
     private data class RedemptionResult(val ok: Boolean, val message: String, val profile: Profile? = null)
     private data class HttpJsonResponse(val code: Int, val body: JSONObject) {
         fun isAuthorizationFailure(): Boolean = code == 401 || code == 403
+        fun isTemporaryFailure(): Boolean = code >= 500 || code in setOf(408, 425, 429)
     }
 
     fun redeemMileage(
@@ -496,11 +600,22 @@ object MemberLicense {
     private fun performMileageRedemption(context: Context, owner: String): RedemptionResult {
         val store = prefs(context)
         val requestId: String
-        val credential: SessionCredential
-        synchronized(cacheLock) {
-            credential = readCredential(context)
+        var connection = currentConnection(context)
+            ?: return RedemptionResult(false, "기기 연결을 확인해 주세요.")
+        if (connection is Connection.Existing) {
+            if (!isVerified(context, connection) || redemptionIdentity(context) != owner) {
+                return RedemptionResult(false, "회원 정보를 다시 확인해 주세요.")
+            }
+            // Resolve the exact existing device again before a payment and refresh its saved phone.
+            val checked = checkExistingConnection(context, connection, allowOffline = false)
+            if (!checked.allowed && checked.status != "expired") {
+                return RedemptionResult(false, checked.message)
+            }
+            connection = currentConnection(context)
                 ?: return RedemptionResult(false, "기기 연결을 확인해 주세요.")
-            if (redemptionIdentity(context) != owner || !isVerified(context, credential)) {
+        }
+        synchronized(cacheLock) {
+            if (redemptionIdentity(context) != owner || !isVerified(context, connection)) {
                 return RedemptionResult(false, "회원 정보를 다시 확인해 주세요.")
             }
             val saved = store.getString(KEY_REDEEM_REQUEST, "") ?: ""
@@ -516,13 +631,17 @@ object MemberLicense {
                 return RedemptionResult(false, "요청을 저장하지 못했습니다. 다시 시도해 주세요.")
             }
         }
-        val response = postJson("/eunora/mileage/redeem",
-            JSONObject().put("requestId", requestId), credential.secret)
-        if (response.isAuthorizationFailure()) {
-            invalidateSession(context, credential, discard = response.code == 401)
+        val response = postMemberJson(connection, "/mileage/redeem", JSONObject().put("requestId", requestId))
+        val body = response.body
+        if (connection is Connection.Code && response.isAuthorizationFailure()) {
+            invalidateSession(context, connection, discard = response.code == 401)
             return RedemptionResult(false, "기기 연결을 확인해 주세요.")
         }
-        val body = response.body
+        if (connection is Connection.Existing && (response.code == 401 ||
+            body.optString("error") in setOf("device_not_registered", "device_binding_mismatch", "payment_product_mismatch"))) {
+            invalidateExistingConnection(context, connection)
+            return RedemptionResult(false, "기기 연결을 확인해 주세요.")
+        }
         if (response.code in 200..299 && body.optBoolean("ok", false)) {
             val profile = body.optJSONObject("profile")
                 ?: return RedemptionResult(false, "처리 결과를 확인하지 못했습니다. 다시 눌러 확인해 주세요.")
@@ -536,8 +655,8 @@ object MemberLicense {
             val updated = synchronized(cacheLock) {
                 // Do not restore the previous account if it was cleared or
                 // changed while the network request was in flight.
-                if (redemptionIdentity(context) == owner && readCredential(context) == credential) {
-                    saveSuccess(context, credential, profile)
+                if (redemptionIdentity(context) == owner && currentConnection(context) == connection) {
+                    saveSuccess(context, connection, profile)
                     clearPendingRedemption(context, owner, requestId)
                     localProfile(context)
                 } else null
@@ -547,7 +666,7 @@ object MemberLicense {
                 else "이용기간이 1개월 연장되었습니다.", updated)
         }
         val retryable = body.optBoolean("retryable", response.code == 409) ||
-            response.code >= 500 || response.code in setOf(401, 403, 408, 425, 429)
+            response.isTemporaryFailure() || response.isAuthorizationFailure()
         if (response.code in 400..499 && !retryable && body.has("ok") && !body.optBoolean("ok", true)) {
             clearPendingRedemption(context, owner, requestId)
         }
